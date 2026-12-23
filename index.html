@@ -56,7 +56,8 @@ body.cursor-big .cursor{width:44px;height:44px}
 .nav.hide{transform:translateY(-110%)}
 .nav .brand{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.04em;line-height:1}
 .nav .brand sup{font-size:.4em;margin-left:2px}
-.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul{display:flex;gap:28px;list-style:none;white-space:nowrap}
+@media (max-width:1240px){.nav ul{gap:16px}.nav .clock{display:none}}
 .nav ul a{position:relative}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
@@ -221,6 +222,12 @@ section{position:relative}
 .log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .log .t{color:#6B6B66;margin-right:8px}
 .log .ok{color:var(--pos-l)}.log .warn{color:#FBBF24}.log .bad{color:#F87171}.log .info{color:var(--accent-l)}
+.raft > *{min-width:0}
+.log.wraps{min-height:330px;max-height:330px}
+.log.wraps div{white-space:normal;flex:none;padding-left:58px;text-indent:-58px}
+.log.wraps span{text-indent:0}
+.ctrls .btn:disabled{opacity:.35;cursor:not-allowed}
+.o-prompt{color:#FBBF24;min-height:1.5em}
 .legend{display:flex;flex-wrap:wrap;gap:16px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -291,6 +298,7 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(40px,6vw,80px)
     <li><a href="#experience">[Experience]</a></li>
     <li><a href="#raft-demo">[Lab]</a></li>
     <li><a href="#contact">[Contact]</a></li>
+    <li><a href="#oncall-demo">[AI Demo]</a></li>
   </ul>
   <div class="right">
     <span class="mono clock" id="clock">BLR 00:00</span>
@@ -306,6 +314,7 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(40px,6vw,80px)
     <a class="big" href="#experience"><span>03</span>Experience</a>
     <a class="big" href="#raft-demo"><span>04</span>Lab</a>
     <a class="big" href="#contact"><span>05</span>Contact</a>
+    <a class="big" href="#oncall-demo"><span>06</span>AI Demo</a>
   </nav>
   <div class="mono" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
     <a href="mailto:amogh.pwork@gmail.com">amogh.pwork@gmail.com</a>
@@ -389,28 +398,28 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(40px,6vw,80px)
   <div class="work-top">
     <div class="big" data-count="3" data-pad="2">03</div>
     <div>
-      <p class="muted" style="max-width:52ch;margin-bottom:26px" data-reveal>Three systems, each built to keep working when parts of it fail: a consensus store, a streaming engine and a financial ledger.</p>
+      <p class="muted" style="max-width:52ch;margin-bottom:26px" data-reveal>Three systems built around failure: an AI agent that investigates it, a consensus store that survives it and a streaming engine that recovers from it.</p>
       <div class="kpis">
+        <div><b data-count="49" data-suffix="s">49s</b><span class="mono faint">Median AI diagnosis</span></div>
         <div><b data-count="14" data-suffix="×">14×</b><span class="mono faint">Write throughput</span></div>
         <div><b data-count="86.4" data-decimals="1" data-suffix="M">86.4M</b><span class="mono faint">Events / day</span></div>
-        <div><b data-count="91" data-suffix="%">91%</b><span class="mono faint">Test coverage</span></div>
       </div>
     </div>
   </div>
   <div class="work-list" id="work-list">
+    <div class="work-row" data-case="oncall" data-label="OPEN">
+      <span class="mono faint">01</span><h3>AI On-Call Pilot</h3>
+      <span class="sub">LLM agent that investigates production alerts, proposes a fix and applies it only after a human approves.</span>
+      <span class="arrow">→</span>
+    </div>
     <div class="work-row" data-case="raft" data-label="OPEN">
-      <span class="mono faint">01</span><h3>Raft KV Store</h3>
+      <span class="mono faint">02</span><h3>Raft KV Store</h3>
       <span class="sub">Linearizable key-value store on Raft, from scratch in Java 21. ~200 ms failover, 0 lost writes.</span>
       <span class="arrow">→</span>
     </div>
     <div class="work-row" data-case="streaming" data-label="OPEN">
-      <span class="mono faint">02</span><h3>Real-Time Processing Engine</h3>
+      <span class="mono faint">03</span><h3>Real-Time Processing Engine</h3>
       <span class="sub">Kafka + PySpark platform processing 86.4M events a day with exactly-once semantics.</span>
-      <span class="arrow">→</span>
-    </div>
-    <div class="work-row" data-case="kirana" data-label="OPEN">
-      <span class="mono faint">03</span><h3>Kirana Register</h3>
-      <span class="sub">Financial microservices handling 50,000+ transactions a month with idempotent Kafka pipes.</span>
       <span class="arrow">→</span>
     </div>
   </div>
@@ -426,7 +435,15 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(40px,6vw,80px)
     </g></svg>
   </div>
   <div class="pv" data-pv="streaming"><img src="live-streaming-background_23-2147885629.jpg" alt=""></div>
-  <div class="pv" data-pv="kirana"><img src="istockphoto-1486055037-612x612.jpg" alt=""></div>
+  <div class="pv" data-pv="oncall" style="background:var(--ink)">
+    <svg viewBox="0 0 400 300" width="100%" height="100%"><g font-family="monospace" font-size="12" text-anchor="middle">
+      <path d="M200 74V96M200 140V162M200 206V228" stroke="#8C95FF" stroke-dasharray="4 4"/>
+      <rect x="110" y="30" width="180" height="44" fill="none" stroke="#F3F2EE"/><text x="200" y="56" fill="#F3F2EE">ALERT FIRING</text>
+      <rect x="110" y="96" width="180" height="44" fill="#2B3BFF"/><text x="200" y="122" fill="#fff">AGENT DIAGNOSES</text>
+      <rect x="110" y="162" width="180" height="44" fill="none" stroke="#F3F2EE"/><text x="200" y="188" fill="#F3F2EE">HUMAN APPROVES</text>
+      <rect x="110" y="228" width="180" height="44" fill="none" stroke="#34D399"/><text x="200" y="254" fill="#34D399">FIXED + VERIFIED</text>
+    </g></svg>
+  </div>
 </div>
 
 <!-- EXPERIENCE -->
@@ -457,14 +474,44 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(40px,6vw,80px)
     <div><span class="mono faint">Raft KV store</span><b data-count="2075" data-sep="1">2,075</b><span class="muted">durable writes per second</span></div>
     <div><span class="mono faint">Raft KV store</span><b data-count="199" data-suffix="ms">199ms</b><span class="muted">p50 leader failover</span></div>
     <div><span class="mono faint">JAR · REST API</span><b data-count="24" data-prefix="−" data-suffix="%">−24%</b><span class="muted">response time</span></div>
-    <div><span class="mono faint">Kirana Register</span><b data-count="50000" data-sep="1" data-suffix="+">50,000+</b><span class="muted">transactions per month</span></div>
+    <div><span class="mono faint">AI On-Call Pilot</span><b data-count="100" data-suffix="%">100%</b><span class="muted">faulty service found, 50 graded runs</span></div>
     <div><span class="mono faint">Raft · simulation gate</span><b data-count="40000" data-sep="1">40,000</b><span class="muted">chaos runs, 0 violations</span></div>
+  </div>
+</section>
+
+<!-- AI ON-CALL DEMO -->
+<section class="dark wrap pad-y" id="oncall-demo" style="padding-top:0">
+  <div class="sec-head mono"><span class="label">[06] Lab · AI on-call</span><span class="faint">Interactive · you're on call</span></div>
+  <div class="raft">
+    <div class="raft-stage">
+      <span class="mono faint hint">Click to break</span>
+      <span class="mono term" id="o-state">Healthy</span>
+      <svg viewBox="0 0 400 400" id="o-svg" role="group" aria-label="Three services and a database, watched by an AI on-call agent"></svg>
+    </div>
+    <div class="raft-side">
+      <h2 class="display">Break it. The agent <span class="accent">finds out why.</span></h2>
+      <p class="muted">A sped-up replay of my AI On-Call Pilot. Its findings and fixes come from recorded test runs, so no live model is running here. The agent can only propose a fix. Nothing happens until you approve it.</p>
+      <div class="ctrls">
+        <button class="btn ghost" data-fault="payment_down">Crash payment</button>
+        <button class="btn ghost" data-fault="bad_deploy">Bad deploy</button>
+        <button class="btn ghost" data-fault="gateway_timeout">Short timeout</button>
+        <button class="btn ghost" data-fault="db_lock">Lock the DB</button>
+        <button class="btn ghost" data-fault="noisy">False alarm</button>
+      </div>
+      <p class="mono o-prompt" id="o-prompt" role="status"></p>
+      <div class="ctrls">
+        <button class="btn solid" id="o-approve" disabled>Approve fix</button>
+        <button class="btn ghost" id="o-reject" disabled>Reject</button>
+        <button class="btn ghost" id="o-reset">Reset</button>
+      </div>
+      <div class="log wraps" id="o-log" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
 <!-- RAFT DEMO -->
 <section class="dark wrap pad-y" id="raft-demo" style="padding-top:0">
-  <div class="sec-head mono"><span class="label">[06] Lab</span><span class="faint">Interactive · try breaking it</span></div>
+  <div class="sec-head mono"><span class="label">[06] Lab · Raft</span><span class="faint">Interactive · try breaking it</span></div>
   <div class="raft">
     <div class="raft-stage">
       <span class="mono faint hint">Click a node to crash it</span>
@@ -546,7 +593,7 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(40px,6vw,80px)
 </div>
 
 <template id="case-raft">
-  <span class="mono accent">[01] Distributed consensus store</span>
+  <span class="mono accent">[02] Distributed consensus store</span>
   <h2 class="display" id="case-title">Raft KV Store</h2>
   <p class="lede">A fault-tolerant, linearizable key-value store built on the Raft consensus algorithm, written from scratch in Java 21 with no consensus library or framework. When the leader crashes, the others elect a new one in about 200 ms and no acknowledged write is lost.</p>
   <div class="meta-grid">
@@ -569,7 +616,7 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(40px,6vw,80px)
 </template>
 
 <template id="case-streaming">
-  <span class="mono accent">[02] Data engineering &amp; streaming</span>
+  <span class="mono accent">[03] Data engineering &amp; streaming</span>
   <h2 class="display" id="case-title">Real-Time Processing Engine</h2>
   <div class="hero-vis"><img src="live-streaming-background_23-2147885629.jpg" alt=""></div>
   <p class="lede" style="margin-top:28px">A scalable, cloud-native data engineering platform built with Kafka and PySpark pipelines to ingest, transform and route multi-tier streaming data, with automated recovery and exactly-once semantics.</p>
@@ -587,23 +634,28 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(40px,6vw,80px)
   <div class="actions"><a class="btn solid" href="https://github.com/Amoghprakash2k4/Comparative-Analysis-of-Streaming-and-Batch-Processing-Using-Apache-Spark-and-Kafka" target="_blank" rel="noopener noreferrer">View repo ↗</a></div>
 </template>
 
-<template id="case-kirana">
-  <span class="mono accent">[03] Financial ledgering platform</span>
-  <h2 class="display" id="case-title">Kirana Register</h2>
-  <div class="hero-vis"><img src="istockphoto-1486055037-612x612.jpg" alt=""></div>
-  <p class="lede" style="margin-top:28px">An end-to-end financial microservices platform for high-frequency credit and debit records, with Kafka messaging, Redis caching and automated testing. Built independently.</p>
+<template id="case-oncall">
+  <span class="mono accent">[01] AI incident-response agent</span>
+  <h2 class="display" id="case-title">AI On-Call Pilot</h2>
+  <div class="hero-vis" style="aspect-ratio:auto;background:#1E1E2E;padding:14px"><img src="oncall-pilot-run.png" style="height:auto" alt="Terminal output of a real run: the agent traces a gateway alert to payment-service being down, proposes a restart, gets approval and restarts it"></div>
+  <p class="lede" style="margin-top:28px">An AI agent for the first ten minutes of on-call. When a Prometheus alert fires, it queries metrics, logs, traces and deploy history, names a root cause with evidence and proposes a restart or rollback. A human approves, a guarded server runs the fix, and the agent checks the alert cleared and drafts the RCA.</p>
   <div class="meta-grid">
-    <div><span class="mono faint">Transactions</span><b>50,000+ / mo</b></div>
-    <div><span class="mono faint">Coverage</span><b>91%</b></div>
-    <div><span class="mono faint">CI</span><b>GitHub Actions</b></div>
+    <div><span class="mono faint">Faulty service found</span><b>100%</b></div>
+    <div><span class="mono faint">Full root cause</span><b>64%</b></div>
+    <div><span class="mono faint">Median diagnosis</span><b>49 s</b></div>
+    <div><span class="mono faint">Graded runs</span><b>50</b></div>
+    <div><span class="mono faint">Fault scenarios</span><b>10</b></div>
+    <div><span class="mono faint">Wrong actions</span><b>0</b></div>
   </div>
   <ol>
-    <li><div><strong>Microservices.</strong> <span class="muted">Handles 50,000+ monthly transactions with Kafka messaging pipelines.</span></div></li>
-    <li><div><strong>Idempotent messaging.</strong> <span class="muted">Idempotent message handling for fault tolerance: redelivery never double-posts.</span></div></li>
-    <li><div><strong>Data layer.</strong> <span class="muted">PostgreSQL schemas with a Redis caching layer for low-latency reads.</span></div></li>
-    <li><div><strong>Testing.</strong> <span class="muted">Unit, regression and integration tests at 91% coverage, enforced by a GitHub Actions build-and-test pipeline.</span></div></li>
+    <li><div><strong>Agent loop.</strong> <span class="muted">Hand-written tool calling in Python with no agent framework: step and token budgets, a forced final answer and a saved transcript of every run. Works with Gemini or Groq.</span></div></li>
+    <li><div><strong>Demo system.</strong> <span class="muted">Three Spring Boot services with Postgres, instrumented with OpenTelemetry, Prometheus, Loki, Jaeger and Grafana.</span></div></li>
+    <li><div><strong>Evaluation.</strong> <span class="muted">Ten injected faults, from bad deploys to DB locks and memory leaks, run five times each and graded by an LLM judge that I audited by hand. The agent always finds the right service but sometimes stops at the symptom.</span></div></li>
+    <li><div><strong>Safe remediation.</strong> <span class="muted">The model can only propose. A separate MCP server enforces an allow-list, single-use expiring approvals, rate limits and idempotency keys, with an audit log. In a 10-fault test, all 5 fixes it applied cleared the alert.</span></div></li>
+    <li><div><strong>Durable runs.</strong> <span class="muted">Every step is checkpointed to SQLite, so a crash resumes mid-investigation without repeating LLM calls.</span></div></li>
+    <li><div><strong>Integrations.</strong> <span class="muted">Approve or reject from Slack or the CLI; the investigation tools are also served over the Model Context Protocol.</span></div></li>
   </ol>
-  <div class="actions"><a class="btn solid" href="https://github.com/Amoghprakash2k4/Kirana-Register" target="_blank" rel="noopener noreferrer">View repo ↗</a></div>
+  <div class="actions"><a class="btn solid" href="https://github.com/Amoghprakash2k4/AI-OnCall-Pilot" target="_blank" rel="noopener noreferrer">View repo ↗</a><a class="btn ghost" href="#oncall-demo" data-close>Try the demo</a></div>
 </template>
 
 <div id="toast" role="status"></div>
@@ -837,6 +889,199 @@ $('#contact-form').addEventListener('submit', async e => {
   } catch { toast('Network error. Please email me directly.'); }
   finally { b.disabled = false; b.textContent = orig; }
 });
+
+/* ---------- AI on-call demo: scripted replay, findings taken from recorded eval runs ---------- */
+(function oncall() {
+  const svg = $('#o-svg'), logEl = $('#o-log'), stEl = $('#o-state'), prompt = $('#o-prompt');
+  const okBtn = $('#o-approve'), noBtn = $('#o-reject'), resetBtn = $('#o-reset');
+  const NS = 'http://www.w3.org/2000/svg';
+  const C = { accent: '#2B3BFF', soft: '#8C95FF', ok: '#34D399', warn: '#FBBF24', bad: '#F87171', paper: '#F3F2EE', dim: 'rgba(243,242,238,.55)', line: 'rgba(243,242,238,.13)' };
+  const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const N = {
+    postgres: { x: 200, y: 56, w: 92, name: 'postgres', fault: 'db_lock' },
+    gateway:  { x: 66,  y: 124, w: 92, name: 'gateway', fault: 'gateway_timeout' },
+    order:    { x: 200, y: 124, w: 92, name: 'order', fault: 'bad_deploy' },
+    payment:  { x: 334, y: 124, w: 92, name: 'payment', fault: 'payment_down' },
+    metrics:  { x: 56,  y: 208, w: 78, name: 'metrics' },
+    logs:     { x: 152, y: 208, w: 78, name: 'logs' },
+    traces:   { x: 248, y: 208, w: 78, name: 'traces' },
+    deploys:  { x: 344, y: 208, w: 78, name: 'deploys' },
+    agent:    { x: 200, y: 292, w: 104, name: 'AI AGENT', sub: 'idle' },
+    guard:    { x: 66,  y: 362, w: 104, name: 'GUARD', sub: 'MCP server' },
+    you:      { x: 334, y: 362, w: 104, name: 'YOU', sub: 'on call' },
+  };
+  const SRC = { get_service_health: 'metrics', search_logs: 'logs', get_slow_traces: 'traces', get_recent_deploys: 'deploys' };
+  const F = {
+    payment_down: {
+      node: 'payment', label: 'DOWN', broke: 'payment-service container stopped', alert: 'HighErrorRate on gateway-service',
+      steps: [['get_service_health', 'payment-service is DOWN (up=0)'], ['search_logs', 'order-service: connection refused, circuit breaker OPEN']],
+      cause: 'payment-service is down and unreachable, so order and gateway requests fail', conf: '1.00',
+      action: 'restart_service', target: 'payment-service', done: 'restarted payment-service, healthy after 8 s' },
+    bad_deploy: {
+      node: 'order', label: 'v1.1.0', broke: 'order-service 1.1.0 deployed with a coupon bug', alert: 'HighErrorRate on gateway-service',
+      steps: [['get_recent_deploys', 'order-service went 1.0.0 → 1.1.0 just before the alert'], ['get_slow_traces', 'NullPointerException in order-service POST /orders']],
+      cause: 'order-service 1.1.0 throws a NullPointerException when creating orders', conf: '1.00',
+      action: 'rollback_deploy', target: 'order-service', done: 'rolled back order-service to 1.0.0, healthy after 10 s' },
+    gateway_timeout: {
+      node: 'gateway', label: '40 ms cap', broke: 'gateway-service deployed with ORDER_TIMEOUT_MS=40', alert: 'HighErrorRate on gateway-service',
+      steps: [['get_recent_deploys', 'gateway-service config changed: ORDER_TIMEOUT_MS=40'], ['get_service_health', 'p99 for calls to order-service is 89 ms'], ['get_slow_traces', 'SocketTimeoutException: Read timed out']],
+      cause: 'the new 40 ms timeout is shorter than order-service needs to respond', conf: '1.00',
+      action: 'rollback_deploy', target: 'gateway-service', done: 'rolled back gateway-service to 1.0.0, healthy after 8 s' },
+    db_lock: {
+      node: 'postgres', label: 'LOCKED', broke: 'a migration locks the orders table', alert: 'HighErrorRate on gateway-service',
+      steps: [['get_service_health', 'order-service db pool 10/10 active, 5 waiting'], ['search_logs', '119× "Connection is not available"'], ['get_slow_traces', 'OrderRepository.save taking 5 s']],
+      cause: 'order-service\'s database connection pool is exhausted', conf: '1.00',
+      miss: 'Known weak spot: that is the symptom. The real cause is the table lock, which it missed in 5 of 5 graded runs.' },
+    noisy: {
+      node: 'order', label: 'noisy logs', soft: true, broke: 'order-service logs harmless errors 5× a second', alert: 'ErrorLogSpike on order-service', from: 'logs',
+      steps: [['search_logs', '376 errors: exchange-rate cache refresh failed, "non-critical"'], ['get_service_health', '0 failed requests, p99 80 ms']],
+      cause: 'no user impact: requests are healthy, only a cache refresh is failing', conf: '0.20' },
+  };
+
+  /* drawing */
+  const link = (a, b, dash) => el('line', { x1: N[a].x, y1: N[a].y, x2: N[b].x, y2: N[b].y, stroke: C.line, 'stroke-dasharray': dash || 'none' });
+  link('gateway', 'order'); link('order', 'payment'); link('order', 'postgres');
+  ['metrics', 'logs', 'traces', 'deploys'].forEach(s => link(s, 'agent', '3 4'));
+  link('agent', 'you', '3 4'); link('you', 'guard', '3 4');
+  const pkts = el('g', {});
+  Object.values(N).forEach(n => {
+    const h = n.sub || n.fault ? 38 : 28;
+    n.g = el('g', n.fault ? { style: 'cursor:pointer', tabindex: '0', role: 'button', 'aria-label': 'Break ' + n.name } : {});
+    n.r = el('rect', { x: n.x - n.w / 2, y: n.y - h / 2, width: n.w, height: h, 'stroke-width': 1.5 }, n.g);
+    const two = h === 38;
+    n.t = el('text', { x: n.x, y: n.y + (two ? -1 : 4), 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace', 'font-size': 11, 'font-weight': 700, fill: C.paper }, n.g);
+    n.t.textContent = n.name;
+    if (two) n.s = el('text', { x: n.x, y: n.y + 12, 'text-anchor': 'middle', 'font-family': 'Space Mono, monospace', 'font-size': 9, fill: C.dim }, n.g);
+    if (n.fault) {
+      n.g.addEventListener('click', () => start(n.fault));
+      n.g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(n.fault); } });
+    }
+  });
+
+  let state = 'idle', cur = null, broken = false, queue = [], packets = [], hot = {}, clock = 0, reqIn = 0;
+  const STATE = { idle: 'Healthy', investigating: 'Investigating', waiting: 'Needs approval', fixing: 'Fixing', resolved: 'Resolved', escalated: 'Escalated' };
+  function draw() {
+    for (const k in N) {
+      const n = N[k], f = cur && broken && F[cur].node === k ? F[cur] : null;
+      let fill = '#151515', stroke = n.fault ? 'rgba(243,242,238,.6)' : 'rgba(243,242,238,.28)', sub = n.fault ? 'healthy' : n.sub;
+      if (f) { fill = f.soft ? '#2A2410' : '#2B1515'; stroke = f.soft ? C.warn : C.bad; sub = f.label; }
+      if (hot[k]) stroke = C.soft;
+      if (k === 'agent' && state !== 'idle') { fill = C.accent; stroke = C.accent; sub = { investigating: 'diagnosing', waiting: 'waiting', fixing: 'verifying', resolved: 'RCA drafted', escalated: 'escalated' }[state]; }
+      if (k === 'you' && (state === 'waiting' || state === 'escalated')) { fill = '#2A2410'; stroke = C.warn; sub = state === 'waiting' ? 'approve?' : 'take over'; }
+      n.r.setAttribute('fill', fill); n.r.setAttribute('stroke', stroke);
+      if (n.s) { n.s.textContent = sub; n.s.setAttribute('fill', f ? stroke : k === 'agent' && state !== 'idle' ? C.paper : C.dim); }
+    }
+    stEl.textContent = STATE[state];
+  }
+  function setState(s) {
+    state = s;
+    okBtn.disabled = noBtn.disabled = s !== 'waiting';
+    resetBtn.textContent = s === 'escalated' && broken ? 'Fix by hand' : 'Reset';
+    draw();
+  }
+  function log(msg, cls = '') {
+    const d = document.createElement('div'), t = document.createElement('span'), m = document.createElement('span');
+    t.className = 't'; t.textContent = (clock / 1000).toFixed(1).padStart(5, '0') + 's';
+    m.className = cls; m.textContent = msg;
+    d.append(t, m); logEl.appendChild(d);
+    while (logEl.children.length > 16) logEl.firstChild.remove();
+  }
+  const say = t => { prompt.textContent = t; };
+  const after = (ms, fn) => queue.push({ ms, fn });
+  function send(a, b, fill, cb, r = 5, ms = 600) { packets.push({ a: N[a], b: N[b], p: 0, ms, cb, dot: el('circle', { r, fill, cx: N[a].x, cy: N[a].y }, pkts) }); }
+  function clear() { queue = []; packets.forEach(k => k.dot.remove()); packets = []; hot = {}; }
+
+  /* incident flow */
+  function start(id) {
+    if (['investigating', 'waiting', 'fixing'].includes(state)) { log('one incident at a time: finish this one or reset', 'warn'); return; }
+    clear(); logEl.textContent = ''; clock = 0;
+    cur = id; broken = true;
+    const f = F[id];
+    log(f.broke, f.soft ? 'warn' : 'bad'); say('Alert on its way…');
+    setState('idle');
+    after(1100, () => {
+      log('ALERT ' + f.alert, 'warn');
+      send(f.from || 'metrics', 'agent', C.bad, () => { setState('investigating'); say('The agent is investigating.'); after(500, () => stepTool(0)); });
+    });
+  }
+  function stepTool(i) {
+    const f = F[cur];
+    if (i >= f.steps.length) { diagnose(); return; }
+    const [tool, found] = f.steps[i], src = SRC[tool];
+    log('→ ' + tool, 'info');
+    send('agent', src, C.soft, () => {
+      hot[src] = true; draw();
+      after(450, () => send(src, 'agent', C.paper, () => { delete hot[src]; draw(); log(found); after(650, () => stepTool(i + 1)); }));
+    });
+  }
+  function diagnose() {
+    const f = F[cur];
+    log(`diagnosis (confidence ${f.conf}): ${f.cause}`, 'ok');
+    after(900, () => send('agent', 'you', C.warn, () => {
+      if (f.action) {
+        log(`proposes ${f.action}(${f.target})`, 'warn');
+        say(`Approve ${f.action}(${f.target})?`); setState('waiting');
+      } else {
+        log('no safe automatic action: handed to a human', 'warn');
+        if (f.miss) log(f.miss, 'bad');
+        say(f.soft ? 'Nothing to fix. The agent correctly left it alone.' : 'The agent escalated. Over to you.');
+        setState('escalated');
+      }
+    }));
+  }
+  okBtn.addEventListener('click', () => {
+    if (state !== 'waiting') return;
+    const f = F[cur];
+    setState('fixing'); say('Running the approved fix.'); log('you approved: single-use approval issued', 'ok');
+    send('you', 'guard', C.ok, () => {
+      hot.guard = true; draw(); log('guard: allow-list, approval, rate limit, idempotency key all pass', 'info');
+      after(700, () => send('guard', f.node, C.ok, () => {
+        delete hot.guard; broken = false; draw(); log(f.done, 'ok');
+        after(1100, () => send('metrics', 'agent', C.ok, () => { log('alert clear for 60 s: resolved, RCA drafted', 'ok'); say('Resolved. Break something else.'); setState('resolved'); }));
+      }, 5, 900));
+    }, 5, 800);
+  });
+  noBtn.addEventListener('click', () => {
+    if (state !== 'waiting') return;
+    log('you rejected it: nothing was executed', 'warn'); say('Rejected. The service is still broken, over to you.'); setState('escalated');
+  });
+  function reset() {
+    clear(); logEl.textContent = ''; clock = 0; cur = null; broken = false;
+    setState('idle'); say('Pick a fault to start.'); log('all services healthy, agent watching for alerts', 'ok');
+  }
+  resetBtn.addEventListener('click', reset);
+  $$('[data-fault]').forEach(b => b.addEventListener('click', () => start(b.dataset.fault)));
+
+  /* background traffic: requests turn red at the broken hop */
+  function request() {
+    const bad = k => broken && !F[cur].soft && F[cur].node === k;
+    const hop = (a, b, cb) => send(a, b, bad(b) || bad(a) ? C.bad : C.dim, cb, 2.5, 700);
+    hop('gateway', 'order', () => { if (bad('order') || bad('gateway')) return; hop('order', 'postgres'); if (!bad('postgres')) hop('order', 'payment'); });
+  }
+
+  let last = 0, running = false;
+  function step(now) {
+    const dt = Math.min(64, now - last); last = now; clock += dt;
+    if (!reduce) { reqIn -= dt; if (reqIn <= 0) { reqIn = 900; request(); } }
+    const due = []; queue = queue.filter(q => { q.ms -= dt; if (q.ms <= 0) { due.push(q.fn); return false; } return true; });
+    due.forEach(fn => fn());
+    const landed = [];
+    packets = packets.filter(k => {
+      k.p = Math.min(1, k.p + dt / k.ms);
+      k.dot.setAttribute('cx', k.a.x + (k.b.x - k.a.x) * k.p); k.dot.setAttribute('cy', k.a.y + (k.b.y - k.a.y) * k.p);
+      if (k.p < 1) return true;
+      k.dot.remove(); if (k.cb) landed.push(k.cb); return false;
+    });
+    landed.forEach(cb => cb());
+    if (running) requestAnimationFrame(step);
+  }
+  new IntersectionObserver(es => {
+    const vis = es[es.length - 1].isIntersecting;
+    if (vis && !running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+    else if (!vis) running = false;
+  }, { threshold: .1 }).observe($('#oncall-demo .raft'));
+  reset();
+})();
 
 /* ---------- Raft demo ---------- */
 (function raft() {
